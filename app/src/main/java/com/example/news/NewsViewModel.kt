@@ -27,6 +27,7 @@ class NewsViewModel : ViewModel() {
     fun fetchNews() {
         uiStateFlow.value = NewsUiState.Loading
         viewModelScope.launch {
+
             try {
                 val response = RetrofitClient.apiService.getSportsNews()
                 if (response.isSuccessful) {
@@ -36,6 +37,7 @@ class NewsViewModel : ViewModel() {
                     } else {
                         uiStateFlow.value = NewsUiState.Success(articles)
                     }
+
                 } else {
                     uiStateFlow.value = NewsUiState.Error("Server Error , Please Try Again Later")
                 }
